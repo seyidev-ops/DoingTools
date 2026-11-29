@@ -24,8 +24,8 @@ Every tool here is someone else's open-source project. DoingTools doesn't copy t
 You need **git** and, for most tools, **Docker** ([Docker Desktop](https://www.docker.com/products/docker-desktop/) on Mac/Windows). On Windows, use WSL or Git Bash.
 
 ```bash
-git clone https://github.com/seyidev-ops/doing.git
-cd doing
+git clone https://github.com/seyidev-ops/DoingTools.git
+cd DoingTools
 
 ./doing list               # see every tool
 ./doing info openproject   # what it needs, links, first-login details
