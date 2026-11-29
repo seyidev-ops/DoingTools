@@ -1,0 +1,17 @@
+{
+  "name": "Cal.diy",
+  "replaces": "Calendly",
+  "category": "Scheduling",
+  "repo": "https://github.com/calcom/cal.diy",
+  "license": "MIT",
+  "kind": "self-hosted (Docker)",
+  "url": "http://localhost:3000",
+  "download": "",
+  "needs": [
+    "git",
+    "docker",
+    "openssl"
+  ],
+  "clone": true,
+  "notes": "Booking pages and scheduling. Secrets are generated for you on first run."
+}

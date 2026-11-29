@@ -1,0 +1,13 @@
+{
+  "name": "AppFlowy",
+  "replaces": "Notion",
+  "category": "Docs & notes",
+  "repo": "https://github.com/AppFlowy-IO/AppFlowy",
+  "license": "AGPL-3.0",
+  "kind": "desktop app",
+  "url": "",
+  "download": "https://github.com/AppFlowy-IO/AppFlowy/releases",
+  "needs": [],
+  "clone": false,
+  "notes": "Install the desktop app (macOS, Windows, Linux). For a shared team server, see AppFlowy Cloud: https://github.com/AppFlowy-IO/AppFlowy-Cloud"
+}

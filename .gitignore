@@ -1,0 +1,4 @@
+# Downloaded tool source and local secrets never go in this repo
+/tools/
+/state/
+.DS_Store

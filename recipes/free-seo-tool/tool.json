@@ -1,0 +1,13 @@
+{
+  "name": "All-In-One Free SEO Tool",
+  "replaces": "Semrush, Ahrefs, Moz",
+  "category": "Marketing & SEO",
+  "repo": "https://github.com/IamRamgarhia/All-In-One-Free-SEO-Tool",
+  "license": "MIT",
+  "kind": "self-hosted (Docker) or desktop installer",
+  "url": "http://localhost:3030",
+  "download": "https://github.com/IamRamgarhia/All-In-One-Free-SEO-Tool/releases/latest",
+  "needs": ["git", "docker", "openssl"],
+  "clone": true,
+  "notes": "96 tools: site audits, rank tracking, keyword research, AI-search visibility, content briefs, local SEO, client reports. No paid APIs: uses free Google data (Search Console, PageSpeed, Trends) and a built-in SearXNG search for rank checks. AI features work with free Gemini or Groq keys, or a local Ollama. The login password is printed on start and kept in state/free-seo-tool.env. Limits of free data: keyword volumes are estimates, and backlinks come from Search Console and Common Crawl, not a commercial index."
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Freefield",
+  "replaces": "Higgsfield",
+  "category": "Image & video AI",
+  "repo": "https://github.com/neuregex/freefield",
+  "license": "MIT",
+  "kind": "self-hosted (Docker + NVIDIA GPU)",
+  "url": "http://127.0.0.1:3000 (or the next free port; the link with its passcode is printed on start)",
+  "download": "",
+  "needs": ["git", "docker", "NVIDIA GPU (RTX 20 series or newer, CUDA 13)"],
+  "clone": true,
+  "notes": "120 image, video, VFX and audio apps (Cinema Studio, lipsync, relight, face swap, camera re-angles and more) on open-weights models. No API keys or per-generation fees: it runs on your own NVIDIA graphics card. Smaller cards use the lighter model packs; the studio's 'My GPU' picker shows which apps fit. Macs can't run it locally (no NVIDIA/CUDA). On Windows, run in PowerShell: irm https://raw.githubusercontent.com/neuregex/freefield/main/start.ps1 | iex"
+}

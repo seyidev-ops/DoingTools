@@ -1,0 +1,19 @@
+name: Check recipes
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"   # weekly, catches repos that move or disappear
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate recipes and reach every repo
+        run: ./doing check
+      - name: README table is up to date
+        run: |
+          ./doing readme
+          git diff --exit-code README.md || (echo "Run ./doing readme and commit the result" && exit 1)

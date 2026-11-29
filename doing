@@ -1,0 +1,143 @@
+#!/usr/bin/env bash
+# DoingTools: one command to get, run and update free open-source tools.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+RECIPES="$ROOT/recipes"
+TOOLS="$ROOT/tools"
+export DOING_STATE="$ROOT/state"
+. "$ROOT/lib/helpers.sh"
+
+usage() {
+  cat <<U
+DoingTools - free alternatives to paid tools, in one place.
+
+Usage: ./doing <command> [tool]
+
+  list              Show every tool and what it replaces
+  info <tool>       Details, requirements and links for one tool
+  get <tool|all>    Download a tool's source into tools/<tool>
+  run <tool>        Install (if needed) and start a tool
+  stop <tool>       Stop a tool that runs in the background
+  logs <tool>       Follow a tool's logs
+  update <tool|all> Pull the latest version of downloaded tools
+  new <tool>        Start a recipe for a new tool (see docs/ADDING_A_TOOL.md)
+  check             Validate every recipe and that its repo is reachable
+  readme            Rebuild the tools table in README.md
+U
+}
+
+ids() { for d in "$RECIPES"/*/; do b=$(basename "$d"); [ "$b" = _template ] || echo "$b"; done; }
+field() { json_get "$RECIPES/$1/tool.json" "$2"; }
+exists() { [ -n "${1:-}" ] && [ -f "$RECIPES/$1/tool.json" ] || die "Unknown tool '${1:-}'. Run ./doing list"; }
+
+cmd_list() {
+  printf '%-16s %-16s %-20s %s\n' TOOL REPLACES CATEGORY KIND
+  for id in $(ids); do
+    mark=" "; [ -d "$TOOLS/$id" ] && mark="*"
+    printf '%-16s %-16s %-20s %s\n' "$id$mark" "$(field "$id" replaces)" "$(field "$id" category)" "$(field "$id" kind)"
+  done
+  echo; echo "* = downloaded. Start one with: ./doing run <tool>"
+}
+
+cmd_info() {
+  exists "${1:-}"; local id=$1
+  for k in name replaces category kind license repo download url needs notes; do
+    v=$(field "$id" "$k"); [ -n "$v" ] && printf '%-10s %s\n' "$k:" "$v"
+  done
+  return 0
+}
+
+cmd_get() {
+  local id=${1:-}
+  if [ "$id" = all ]; then for t in $(ids); do [ "$(field "$t" clone)" = true ] && cmd_get "$t"; done; return; fi
+  exists "$id"
+  if [ "$(field "$id" clone)" != true ]; then say "$id runs from a ready-made image or installer; nothing to download."; return; fi
+  need git
+  if [ -d "$TOOLS/$id/.git" ]; then say "$id is already in tools/$id"; return; fi
+  mkdir -p "$TOOLS"
+  say "Downloading $id..."
+  git clone --depth 1 --recurse-submodules --shallow-submodules "$(field "$id" repo)" "$TOOLS/$id"
+}
+
+in_tool() { # run a recipe script with helpers loaded, from the tool's folder
+  local id=$1 script=$2 dir
+  [ -f "$RECIPES/$id/$script" ] || die "$id has no $script"
+  if [ "$(field "$id" clone)" = true ]; then
+    [ -d "$TOOLS/$id" ] || cmd_get "$id"; dir="$TOOLS/$id"
+  else
+    dir="$DOING_STATE/$id"; mkdir -p "$dir"
+  fi
+  (cd "$dir" && DOING_TOOL=$id bash -c '. "$1"; . "$2"' _ "$ROOT/lib/helpers.sh" "$RECIPES/$id/$script")
+}
+
+cmd_update() {
+  local id=${1:-all}
+  if [ "$id" = all ]; then for t in $(ids); do [ -d "$TOOLS/$t/.git" ] && cmd_update "$t"; done; return 0; fi
+  exists "$id"
+  [ -d "$TOOLS/$id/.git" ] || { say "$id is not downloaded (or runs from an image; ./doing run pulls it)."; return 0; }
+  say "Updating $id..."
+  git -C "$TOOLS/$id" pull --ff-only
+  git -C "$TOOLS/$id" submodule update --init --recursive --depth 1 >/dev/null 2>&1 || true
+}
+
+cmd_new() {
+  local id=${1:-}
+  [ -n "$id" ] || die "Usage: ./doing new <tool-id>   (lowercase, e.g. plane)"
+  [[ "$id" =~ ^[a-z0-9][a-z0-9-]*$ ]] || die "Use lowercase letters, numbers and dashes for the id."
+  [ -e "$RECIPES/$id" ] && die "recipes/$id already exists."
+  cp -R "$RECIPES/_template" "$RECIPES/$id"
+  say "Created recipes/$id. Fill in tool.json and run.sh, then: ./doing check && ./doing readme"
+}
+
+cmd_check() {
+  local bad=0
+  for id in $(ids); do
+    f="$RECIPES/$id/tool.json"; local before=$bad; bad=0
+    for k in name replaces category repo kind; do
+      [ -n "$(json_get "$f" "$k")" ] || { warn "$id: tool.json is missing \"$k\""; bad=1; }
+    done
+    [ -f "$RECIPES/$id/run.sh" ] || { warn "$id: missing run.sh"; bad=1; }
+    bash -n "$RECIPES/$id/run.sh" 2>/dev/null || { warn "$id: run.sh has a syntax error"; bad=1; }
+    if [ "${OFFLINE:-}" != 1 ]; then
+      GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "$(json_get "$f" repo)" HEAD >/dev/null 2>&1 \
+        || { warn "$id: repo not reachable: $(json_get "$f" repo)"; bad=1; }
+    fi
+    [ $bad = 0 ] && say "ok  $id"
+    [ $before = 1 ] && bad=1
+  done
+  [ $bad = 0 ] || die "Some recipes need fixing."
+  say "All recipes look good."
+}
+
+cmd_readme() {
+  local table="$ROOT/.table.md"
+  {
+    echo "| Tool | Replaces | Category | How it runs | Start it | Source |"
+    echo "|---|---|---|---|---|---|"
+    for id in $(ids); do
+      echo "| **$(field "$id" name)** | $(field "$id" replaces) | $(field "$id" category) | $(field "$id" kind) | \`./doing run $id\` | [repo]($(field "$id" repo)) |"
+    done
+  } > "$table"
+  awk -v t="$table" '
+    /<!-- tools:start -->/ { print; while ((getline l < t) > 0) print l; skip=1; next }
+    /<!-- tools:end -->/   { skip=0 }
+    !skip' "$ROOT/README.md" > "$ROOT/README.md.new"
+  mv "$ROOT/README.md.new" "$ROOT/README.md"; rm -f "$table"
+  say "README.md table updated ($(ids | wc -l | tr -d ' ') tools)."
+}
+
+case "${1:-}" in
+  list|ls)  cmd_list ;;
+  info)     cmd_info "${2:-}" ;;
+  get)      cmd_get "${2:-}" ;;
+  run|start) exists "${2:-}"; in_tool "$2" run.sh ;;
+  stop)     exists "${2:-}"; in_tool "$2" stop.sh ;;
+  logs)     exists "${2:-}"; in_tool "$2" logs.sh ;;
+  update)   cmd_update "${2:-all}" ;;
+  new)      cmd_new "${2:-}" ;;
+  check)    cmd_check ;;
+  readme)   cmd_readme ;;
+  ""|-h|--help|help) usage ;;
+  *) usage; exit 1 ;;
+esac

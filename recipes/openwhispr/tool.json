@@ -1,0 +1,13 @@
+{
+  "name": "OpenWhispr",
+  "replaces": "Wispr Flow",
+  "category": "Voice & audio",
+  "repo": "https://github.com/openwhispr/openwhispr",
+  "license": "MIT",
+  "kind": "desktop app",
+  "url": "",
+  "download": "https://github.com/openwhispr/openwhispr/releases",
+  "needs": ["git", "node 24+", "npm"],
+  "clone": true,
+  "notes": "Voice dictation into any app. The download link is the easy route; ./doing run builds it from source."
+}

@@ -1,0 +1,13 @@
+{
+  "name": "VoiceStudio",
+  "replaces": "ElevenLabs",
+  "category": "Voice & audio",
+  "repo": "https://github.com/debpalash/VoiceStudio",
+  "license": "AGPL-3.0",
+  "kind": "desktop app or self-hosted (Docker)",
+  "url": "http://localhost:3900",
+  "download": "https://github.com/debpalash/VoiceStudio/releases/latest",
+  "needs": ["docker"],
+  "clone": false,
+  "notes": "Voice cloning, voice design, dubbing, transcription and audiobooks, all local. The API key you log in with is printed when it starts and kept in state/voicestudio.env."
+}

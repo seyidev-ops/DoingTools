@@ -1,0 +1,16 @@
+{
+  "name": "Cap",
+  "replaces": "Loom",
+  "category": "Screen recording",
+  "repo": "https://github.com/CapSoftware/Cap",
+  "license": "AGPL-3.0 (mostly, see repo)",
+  "kind": "desktop app + self-hosted web (Docker)",
+  "url": "http://localhost:3010",
+  "download": "https://cap.so/download",
+  "needs": [
+    "git",
+    "docker"
+  ],
+  "clone": true,
+  "notes": "Record with the desktop app; ./doing run starts your own sharing server. Login links appear in the logs until email is set up: ./doing logs cap."
+}

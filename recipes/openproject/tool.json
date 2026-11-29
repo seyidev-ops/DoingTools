@@ -1,0 +1,13 @@
+{
+  "name": "OpenProject",
+  "replaces": "Asana",
+  "category": "Project management",
+  "repo": "https://github.com/opf/openproject",
+  "license": "GPL-3.0",
+  "kind": "self-hosted (Docker)",
+  "url": "http://localhost:8080",
+  "download": "https://www.openproject.org/download-and-installation/",
+  "needs": ["docker"],
+  "clone": false,
+  "notes": "Tasks, boards, Gantt and time tracking. First login: admin / admin (you are asked to change it). Data lives in Docker volumes, so it survives restarts."
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Tool Name",
+  "replaces": "Paid Product",
+  "category": "Docs & notes",
+  "repo": "https://github.com/owner/repo",
+  "license": "MIT",
+  "kind": "self-hosted (Docker)",
+  "url": "http://localhost:8000",
+  "download": "",
+  "needs": ["git", "docker"],
+  "clone": true,
+  "notes": "One or two lines: what it does and anything a first-time user must know."
+}
