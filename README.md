@@ -12,6 +12,7 @@ Every tool here is someone else's open-source project. DoingTools doesn't copy t
 | **AppFlowy** | Notion | Docs & notes | desktop app | `./doing run appflowy` | [repo](https://github.com/AppFlowy-IO/AppFlowy) |
 | **Cal.diy** | Calendly | Scheduling | self-hosted (Docker) | `./doing run cal-diy` | [repo](https://github.com/calcom/cal.diy) |
 | **Cap** | Loom | Screen recording | desktop app + self-hosted web (Docker) | `./doing run cap` | [repo](https://github.com/CapSoftware/Cap) |
+| **Dossier** | Teal, Huntr, Jobscan | Job search | self-hosted (Docker) or desktop app | `./doing run dossier` | [repo](https://github.com/AienTech/dossier) |
 | **All-In-One Free SEO Tool** | Semrush, Ahrefs, Moz | Marketing & SEO | self-hosted (Docker) or desktop installer | `./doing run free-seo-tool` | [repo](https://github.com/IamRamgarhia/All-In-One-Free-SEO-Tool) |
 | **Freefield** | Higgsfield | Image & video AI | self-hosted (Docker + NVIDIA GPU) | `./doing run freefield` | [repo](https://github.com/neuregex/freefield) |
 | **OpenProject** | Asana | Project management | self-hosted (Docker) | `./doing run openproject` | [repo](https://github.com/opf/openproject) |
@@ -46,6 +47,7 @@ Every web tool has its own port, so they can all run at once.
 | 3000+ | Freefield (takes the first free port from 3000 and prints its link) |
 | 3010 | Cap |
 | 3030 | All-In-One Free SEO Tool |
+| 3040 | Dossier |
 | 3900 | VoiceStudio |
 | 8080 | OpenProject |
 

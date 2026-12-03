@@ -1,0 +1,13 @@
+{
+  "name": "Dossier",
+  "replaces": "Teal, Huntr, Jobscan",
+  "category": "Job search",
+  "repo": "https://github.com/AienTech/dossier",
+  "license": "AGPL-3.0",
+  "kind": "self-hosted (Docker) or desktop app",
+  "url": "http://localhost:3040",
+  "download": "https://github.com/AienTech/dossier/releases/latest",
+  "needs": ["docker", "curl", "openssl"],
+  "clone": false,
+  "notes": "One master profile, job search and scoring, tailored resumes and cover letters that only use facts from your profile, and a board from Draft to Offer. The first run asks you to choose a sign-in password (only its hash is stored). Runs on port 3040 so it doesn't clash with Cal.diy on 3000. For AI, pick a model in Settings > AI provider: a free local one via Ollama (set COMPOSE_PROFILES=ai in state/dossier/.env), or a hosted one with your own key. Job search portals: FreeHire needs no key."
+}
